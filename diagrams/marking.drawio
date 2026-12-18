@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-18T00:00:00Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram name="Маркировочная установка" id="diagram1">
+    <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2300" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="header" value="ЛР 5 • вариант 9 • восемь состояний; невыписанные события: петля без изменения" style="text;html=0;strokeColor=none;fillColor=none;align=left;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="30" width="950" height="44" />
+        </mxCell>
+        <mxCell id="ISA_IDLE" value="IDLE" style="ellipse;whiteSpace=wrap;html=0;fillColor=#F4F7FF;strokeColor=#375A92;strokeWidth=2;fontSize=14;fillColor=#C6F6D5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="75" y="140" width="200" height="75" />
+        </mxCell>
+        <mxCell id="ISA_FEED" value="FEED" style="ellipse;whiteSpace=wrap;html=0;fillColor=#F4F7FF;strokeColor=#375A92;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="395" y="140" width="200" height="75" />
+        </mxCell>
+        <mxCell id="ISA_ALIGN" value="ALIGN" style="ellipse;whiteSpace=wrap;html=0;fillColor=#F4F7FF;strokeColor=#375A92;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="715" y="140" width="200" height="75" />
+        </mxCell>
+        <mxCell id="ISA_MARK" value="MARK" style="ellipse;whiteSpace=wrap;html=0;fillColor=#F4F7FF;strokeColor=#375A92;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1035" y="140" width="200" height="75" />
+        </mxCell>
+        <mxCell id="ISA_INSPECT" value="INSPECT" style="ellipse;whiteSpace=wrap;html=0;fillColor=#F4F7FF;strokeColor=#375A92;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="75" y="430" width="200" height="75" />
+        </mxCell>
+        <mxCell id="ISA_DISCHARGE" value="DISCHARGE" style="ellipse;whiteSpace=wrap;html=0;fillColor=#F4F7FF;strokeColor=#375A92;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="395" y="430" width="200" height="75" />
+        </mxCell>
+        <mxCell id="ISA_CONFIRM" value="CONFIRM" style="ellipse;whiteSpace=wrap;html=0;fillColor=#F4F7FF;strokeColor=#375A92;strokeWidth=2;fontSize=14;perimeterSpacing=2;doubleEllipse=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="715" y="430" width="200" height="75" />
+        </mxCell>
+        <mxCell id="ISA_FAULT" value="FAULT" style="ellipse;whiteSpace=wrap;html=0;fillColor=#F4F7FF;strokeColor=#375A92;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1035" y="430" width="200" height="75" />
+        </mxCell>
+        <mxCell id="e0" value="START" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_IDLE" target="ISA_FEED">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" value="PACK_AT_GATE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_FEED" target="ISA_ALIGN">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="ALIGNED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_ALIGN" target="ISA_MARK">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="MARKED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_MARK" target="ISA_INSPECT">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="QA_PASS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_INSPECT" target="ISA_DISCHARGE">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="QA_FAIL / TIMEOUT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_INSPECT" target="ISA_FAULT">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="EXIT_CLEAR" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_DISCHARGE" target="ISA_CONFIRM">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="OPERATOR_ACK" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_CONFIRM" target="ISA_FEED">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" value="STOP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_CONFIRM" target="ISA_IDLE">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" value="OPERATOR_ACK" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_FAULT" target="ISA_IDLE">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" value="STOP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_FEED" target="ISA_IDLE">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e11" value="STOP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_ALIGN" target="ISA_IDLE">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e12" value="STOP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_MARK" target="ISA_IDLE">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e13" value="STOP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_INSPECT" target="ISA_IDLE">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e14" value="STOP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_DISCHARGE" target="ISA_IDLE">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e15" value="TIMEOUT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_FEED" target="ISA_FAULT">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e16" value="TIMEOUT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_ALIGN" target="ISA_FAULT">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e17" value="TIMEOUT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_MARK" target="ISA_FAULT">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e18" value="TIMEOUT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_DISCHARGE" target="ISA_FAULT">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e19" value="TIMEOUT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="ISA_CONFIRM" target="ISA_FAULT">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Архитектура" id="diagram2">
+    <mxGraphModel dx="1600" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2300" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="header" value="ЛР 5 • разделение автомата, интерфейсов сигналов и программной модели установки" style="text;html=0;strokeColor=none;fillColor=none;align=left;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="80" y="30" width="950" height="44" />
+        </mxCell>
+        <mxCell id="commands" value="Выходы belt / clamp / marker / ejector" style="ellipse;whiteSpace=wrap;html=0;fillColor=#F4F7FF;strokeColor=#375A92;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="75" y="210" width="310" height="100" />
+        </mxCell>
+        <mxCell id="controller" value="Контроллер: switch / table / State" style="ellipse;whiteSpace=wrap;html=0;fillColor=#F4F7FF;strokeColor=#375A92;strokeWidth=2;fontSize=14;fillColor=#C6F6D5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="500" y="210" width="310" height="100" />
+        </mxCell>
+        <mxCell id="plant" value="Модель установки: инерция / датчики" style="ellipse;whiteSpace=wrap;html=0;fillColor=#F4F7FF;strokeColor=#375A92;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="935" y="210" width="310" height="100" />
+        </mxCell>
+        <mxCell id="flow1" value="актуаторные команды" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="controller" target="plant">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow2" value="события датчиков" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#FFFFFF;strokeColor=#52657A;" edge="1" parent="1" source="plant" target="controller">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
